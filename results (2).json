@@ -1,0 +1,43 @@
+{
+  "train_rows": 4435,
+  "test_rows": 2000,
+  "features": 36,
+  "classes": 6,
+  "classes_missing": [
+    "very damp grey soil (class 6, no rows in either file)"
+  ],
+  "accuracy": 91.1,
+  "macro_f1": 89.8,
+  "per_class": {
+    "red soil": 99.1,
+    "cotton crop": 97.3,
+    "grey soil": 92.9,
+    "damp grey soil": 66.4,
+    "soil with vegetation stubble": 89.9,
+    "mixture": 90.6
+  },
+  "top_confusions": [
+    {
+      "from": "damp grey soil",
+      "to": "grey soil",
+      "n": 34
+    },
+    {
+      "from": "damp grey soil",
+      "to": "mixture",
+      "n": 34
+    },
+    {
+      "from": "mixture",
+      "to": "damp grey soil",
+      "n": 24
+    },
+    {
+      "from": "grey soil",
+      "to": "damp grey soil",
+      "n": 18
+    }
+  ],
+  "absent_in_test": [],
+  "majority_baseline": 23.1
+}
