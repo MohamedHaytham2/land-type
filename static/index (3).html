@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Field — name the ground from a satellite pixel</title>
+<link rel="stylesheet" href="/static/style.css?v=1">
+</head>
+<body>
+<header class="top">
+  <div class="mark"><span class="sq"></span><strong>Field</strong><span class="sub" data-i="tagline">name the ground from a satellite pixel</span></div>
+  <div class="lang"><button id="en" class="on">English</button><button id="ar">العربية</button></div>
+</header>
+
+<main>
+  <section class="left">
+    <h1 data-i="h1">Thirty-six numbers, one kind of ground.</h1>
+    <p class="lede" data-i="lede">Each pixel in a Landsat scene carries four spectral readings across nine regions. This model reads the thirty-six numbers and names what is under them: soil, crop, stubble, mixture.</p>
+
+    <div class="pixel">
+      <div class="pixel-head">
+        <span data-i="grid">The pixel</span>
+        <span class="truth"><i data-i="truth">actual</i> <b id="truth">—</b></span>
+      </div>
+      <div class="grid" id="grid"></div>
+      <div class="bands" id="bands"></div>
+      <p class="bandcap" data-i="bandcap">Band means: visible, red, near infrared, thermal</p>
+    </div>
+
+    <div class="pick">
+      <div class="pick-row">
+        <button id="prev" class="ghost" aria-label="previous pixel">←</button>
+        <span id="idx">1 / 24</span>
+        <button id="next" class="ghost" aria-label="next pixel">→</button>
+        <span class="hint" data-i="hint">Real pixels from the 2,000 the model was tested on</span>
+      </div>
+    </div>
+
+    <div class="tune">
+      <p class="cap" data-i="tune">Move a band group</p>
+      <label class="sl"><span data-i="visible">Visible</span><input type="range" id="vis" min="-25" max="25" value="0"><output>0</output></label>
+      <label class="sl"><span data-i="red">Red</span><input type="range" id="red" min="-25" max="25" value="0"><output>0</output></label>
+      <label class="sl"><span data-i="nir">Near infrared</span><input type="range" id="nir" min="-25" max="25" value="0"><output>0</output></label>
+      <label class="sl"><span data-i="thermal">Thermal</span><input type="range" id="thermal" min="-25" max="25" value="0"><output>0</output></label>
+    </div>
+  </section>
+
+  <aside class="rail">
+    <div class="panel">
+      <p class="cap" data-i="verdict">The model says</p>
+      <h2 id="top">—</h2>
+      <p class="agree" id="agree">&nbsp;</p>
+      <ul class="bars" id="bars"></ul>
+      <div class="facts">
+        <div><b id="fAcc">91.1%</b><span data-i="facc">accuracy on 2,000 held-out pixels</span></div>
+        <div><b id="fF1">89.8</b><span data-i="ff1">macro F1 across six classes</span></div>
+        <div><b id="fBase">23.1%</b><span data-i="fbase">majority-class baseline</span></div>
+      </div>
+    </div>
+    <p class="fine" data-i="fine">Six of the seven documented classes appear in the data; class 6 has no rows in either file. Trained and tested on the split that ships with the dataset.</p>
+  </aside>
+</main>
+<script src="/static/app.js?v=1"></script>
+</body>
+</html>
